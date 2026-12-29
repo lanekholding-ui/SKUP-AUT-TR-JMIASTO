@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.H.U Marcin Łanek — Solidny Skup Aut za Gotówkę | Pomorskie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #121316;
+      --bg-card: #1C1E24;
+      --text-main: #F4F5F7;
+      --text-muted: #A8B0BC;
+      --accent: #D92D20;
+      --accent-hover: #B42318;
+      --border: #2A2F3A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nawigacja */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 19, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Sekcja Hero */
+    .hero {
+      position: relative;
+      padding: 80px 0 68px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(217, 45, 32, 0.15), transparent 45%),
+        linear-gradient(180deg, rgba(18, 19, 22, 0.88) 0%, #121316 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 45, 32, 0.14);
+      color: #F97066;
+      border: 1px solid rgba(217, 45, 32, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #4B5563;
+      background: #23262E;
+    }
+
+    /* Miejsce na zdjęcie w Hero */
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 2px dashed #3A4150;
+      border-radius: 12px;
+      background: #15171C;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .photo-placeholder strong {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .quick-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 16px;
+      padding: 0 4px 4px;
+    }
+
+    .quick-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check {
+      color: #22C55E;
+      font-weight: 700;
+    }
+
+    /* Sekcje */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* Kafelki korzyści */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Zakres usług */
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .service-card.muted {
+      opacity: 0.88;
+      border-style: dashed;
+    }
+
+    .service-card .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F97066;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .service-card.muted .tag {
+      color: var(--text-muted);
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Miasta i kontakt */
+    .cities {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .city-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #1C1E24 0%, #17181D 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 26px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .contact-details a {
+      color: var(--text-main);
+      border-bottom: 1px dashed #4B5563;
+    }
+
+    .contact-details a:hover {
+      color: #F97066;
+      border-bottom-color: #F97066;
+    }
+
+    .contact-box .cta-group {
+      justify-content: center;
+    }
+
+    /* Stopka */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsywność */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0 44px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">P.H.U <span>Marcin Łanek</span></div>
+      <a href="tel:+48885858308" class="nav-cta">📞 +48 885 858 308</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Województwo pomorskie • Dojazd gratis</div>
+          <h1>Solidny skup aut za gotówkę — wycena w 15 minut</h1>
+          <p>
+            Kupujemy samochody osobowe i dostawcze w każdym stanie technicznym.
+            Minimum formalności, natychmiastowa wypłata gotówką lub przelewem
+            i odbiór własnym transportem na terenie całego Pomorza.
+          </p>
+          <div class="cta-group">
+            <a href="tel:+48885858308" class="btn btn-primary">📞 Zadzwoń: 885 858 308</a>
+            <a href="sms:+48885858308?body=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20auta%3A%20marka%2C%20model%2C%20rocznik%2C%20stan%3A" class="btn btn-secondary">💬 Wyceń SMS-em</a>
+          </div>
+        </div>
+
+        <aside class="photo-card">
+          <!--
+            MIEJSCE NA TWOJE ZDJĘCIE:
+            Zapisz zdjęcie w tym samym folderze co ten plik HTML (np. jako "moje-zdjecie.jpg"),
+            usuń blok <div class="photo-placeholder">...</div> poniżej i odkomentuj poniższą linię:
+            <img src="moje-zdjecie.jpg" alt="P.H.U Marcin Łanek — skup aut" class="photo-img">
+          -->
+          <div class="photo-placeholder">
+            <strong>Miejsce na Twoje zdjęcie</strong>
+            <span>Wrzuć plik np. <code>moje-zdjecie.jpg</code> do folderu ze stroną i podmień w kodzie HTML</span>
+          </div>
+
+          <ul class="quick-list">
+            <li><span class="check">✓</span> Gotówka od ręki lub szybki przelew</li>
+            <li><span class="check">✓</span> Każdy rocznik, marka i model</li>
+            <li><span class="check">✓</span> Umowa kupna-sprzedaży na miejscu</li>
+            <li><span class="check">✓</span> Odbiór własnym transportem / lawetą</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="dlaczego-my">
+      <div class="container">
+        <div class="section-title">
+          <h2>Dlaczego warto sprzedać auto właśnie nam?</h2>
+          <p>P.H.U Marcin Łanek — skup z zasadami, bez przeciągania i ukrytych opłat.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Szybka wycena</h3>
+            <p>Wstępną propozycję ceny poznasz telefonicznie lub przez SMS w ciągu kilkunastu minut.</p>
+          </div>
+          <div class="card">
+            <h3>Gotówka od ręki</h3>
+            <p>Płacimy od razu przy podpisaniu umowy — gotówką albo natychmiastowym przelewem na konto.</p>
+          </div>
+          <div class="card">
+            <h3>Każdy stan i rocznik</h3>
+            <p>Interesują nas auta sprawne, używane na co dzień, powypadkowe, do poprawek oraz bez ważnego OC.</p>
+          </div>
+          <div class="card">
+            <h3>Dojazd i laweta</h3>
+            <p>Nie musisz nigdzie jechać — przyjeżdżamy pod wskazany adres w dogodnym dla Ciebie terminie.</p>
+          </div>
+          <div class="card">
+            <h3>Minimum formalności</h3>
+            <p>Przygotowujemy kompletną dokumentację i pomagamy szybko oraz bezpiecznie zamknąć transakcję.</p>
+          </div>
+          <div class="card">
+            <h3>Uczciwa atmosfera</h3>
+            <p>Jasne warunki od pierwszej rozmowy, punktualność i szacunek do Twojego czasu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta">
+      <div class="container">
+        <div class="section-title">
+          <h2>Zakres naszych usług</h2>
+          <p>Dobieramy rozwiązanie dopasowane do stanu Twojego pojazdu.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="service-card">
+            <span class="tag">Usługa główna</span>
+            <h3>Skup samochodów</h3>
+            <p>
+              Skupujemy auta osobowe i dostawcze wszystkich marek — zadbane, używane na co dzień,
+              a także starsze lub wymagające drobnych napraw. Szybka decyzja i wypłata tego samego dnia.
+            </p>
+          </div>
+          <div class="service-card">
+            <span class="tag">Transport i pomoc</span>
+            <h3>Odbiór aut niesprawnych / powypadkowych</h3>
+            <p>
+              Samochód nie odpala lub nie ma ważnego przeglądu? Odbierzemy go własnym transportem,
+              dzięki czemu oszczędzasz na lawetach, naprawach i dalszym ubezpieczeniu OC.
+            </p>
+          </div>
+          <div class="service-card muted">
+            <span class="tag">Dodatkowa opcja</span>
+            <h3>Odbiór aut do złomowania</h3>
+            <p>
+              Jako uzupełnienie naszej oferty odbieramy również pojazdy wycofane z eksploatacji
+              i przeznaczone do złomowania — z dojazdem pod wskazany adres.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="obszar">
+      <div class="container">
+        <div class="section-title">
+          <h2>Obsługujemy całe województwo pomorskie</h2>
+          <p>Dojeżdżamy do klientów prywatnych i firm na terenie Trójmiasta oraz okolicznych miejscowości.</p>
+          <div class="cities">
+            <span class="city-pill">Gdańsk</span>
+            <span class="city-pill">Gdynia</span>
+            <span class="city-pill">Sopot</span>
+            <span class="city-pill">Rumia</span>
+            <span class="city-pill">Reda</span>
+            <span class="city-pill">Wejherowo</span>
+            <span class="city-pill">Pruszcz Gdański</span>
+            <span class="city-pill">Tczew</span>
+            <span class="city-pill">Kartuzy</span>
+            <span class="city-pill">Żukowo</span>
+            <span class="city-pill">Starogard Gdański</span>
+            <span class="city-pill">Puck</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Sprzedaj swoje auto jeszcze dziś</h2>
+          <p>Zadzwoń, napisz SMS albo wyślij wiadomość e-mail z krótkim opisem pojazdu.</p>
+
+          <div class="contact-details">
+            <span><strong>P.H.U Marcin Łanek</strong></span>
+            <a href="tel:+48885858308">📞 +48 885 858 308</a>
+            <a href="mailto:lanekholding@gmail.com">✉️ lanekholding@gmail.com</a>
+          </div>
+
+          <div class="cta-group">
+            <a href="tel:+48885858308" class="btn btn-primary">📞 Zadzwoń teraz</a>
+            <a href="mailto:lanekholding@gmail.com?subject=Wycena%20auta%20-%20P.H.U%20Marcin%20%C5%81anek" class="btn btn-secondary">✉️ Wyślij e-mail</a>
+            <a href="https://maps.app.goo.gl/GLbFcRYwZLrTNpJz5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">📍 Zobacz lokalizację na mapie</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 P.H.U Marcin Łanek — Solidny Skup Aut • woj. pomorskie • tel. +48 885 858 308 • lanekholding@gmail.com</p>
+    </div>
+  </footer>
+
+</body>
+</html>
